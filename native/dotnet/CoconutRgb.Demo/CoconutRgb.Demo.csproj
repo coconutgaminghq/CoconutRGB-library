@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CoconutRgb\CoconutRgb.csproj" />
+  </ItemGroup>
+
+  <!-- Copy the native library next to the app if it has been built. -->
+  <ItemGroup Condition="Exists('$(CoconutRgbNativeDir)\coconutrgb.dll')">
+    <None Include="$(CoconutRgbNativeDir)\coconutrgb.dll" Link="coconutrgb.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(CoconutRgbNativeDir)\hidapi-hotplug.dll" Link="hidapi-hotplug.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(CoconutRgbNativeDir)\hidapi-hotplug.dll')" />
+    <None Include="$(CoconutRgbNativeDir)\libusb-1.0.dll" Link="libusb-1.0.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(CoconutRgbNativeDir)\libusb-1.0.dll')" />
+    <None Include="$(CoconutRgbNativeDir)\PawnIOLib.dll" Link="PawnIOLib.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(CoconutRgbNativeDir)\PawnIOLib.dll')" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <CoconutRgbNativeDir Condition="'$(CoconutRgbNativeDir)' == ''">$(MSBuildThisFileDirectory)..\..\build\Release</CoconutRgbNativeDir>
+  </PropertyGroup>
+</Project>
